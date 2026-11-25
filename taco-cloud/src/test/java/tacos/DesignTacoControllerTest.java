@@ -88,12 +88,12 @@ design.setIngredients(
   }
 
   @Test
-  public void processTaco() throws Exception {
+public void processTaco() throws Exception {
     mockMvc.perform(post("/design")
         .content("name=Test+Taco&ingredients=FLTO,GRBF,CHED")
         .contentType(MediaType.APPLICATION_FORM_URLENCODED))
         .andExpect(status().is3xxRedirection())
-        .andExpect(header().stringValues("Location", "/orders/current"));
-  }
+        .andExpect(header().stringValues("Location", "/cart"));
+}
 
 }

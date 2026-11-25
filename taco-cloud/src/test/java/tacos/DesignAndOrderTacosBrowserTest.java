@@ -40,38 +40,41 @@ public class DesignAndOrderTacosBrowserTest {
   }
 
   @Test
-  public void testDesignATacoPage_HappyPath() throws Exception {
-    browser.get(homePageUrl());
-    clickDesignATaco();
-    assertDesignPageElements();
-    buildAndSubmitATaco("Basic Taco", "FLTO", "GRBF", "CHED", "TMTO", "SLSA");
-    clickBuildAnotherTaco();
-    buildAndSubmitATaco("Another Taco", "COTO", "CARN", "JACK", "LETC", "SRCR");
-    fillInAndSubmitOrderForm();
-    assertThat(browser.getCurrentUrl()).isEqualTo(homePageUrl());
-  }
+public void testDesignATacoPage_HappyPath() throws Exception {
+  browser.get(homePageUrl());
+  clickDesignATaco();
+  assertDesignPageElements();
+  buildAndSubmitATaco("Basic Taco", "FLTO", "GRBF", "CHED", "TMTO", "SLSA");
+  clickBuildAnotherTaco();
+  buildAndSubmitATaco("Another Taco", "COTO", "CARN", "JACK", "LETC", "SRCR");
+  clickMakePayment();
+  fillInAndSubmitOrderForm();
+  assertThat(browser.getCurrentUrl()).isEqualTo(homePageUrl());
+}
 
-  @Test
-  public void testDesignATacoPage_EmptyOrderInfo() throws Exception {
-    browser.get(homePageUrl());
-    clickDesignATaco();
-    assertDesignPageElements();
-    buildAndSubmitATaco("Basic Taco", "FLTO", "GRBF", "CHED", "TMTO", "SLSA");
-    submitEmptyOrderForm();
-    fillInAndSubmitOrderForm();
-    assertThat(browser.getCurrentUrl()).isEqualTo(homePageUrl());
-  }
+@Test
+public void testDesignATacoPage_EmptyOrderInfo() throws Exception {
+  browser.get(homePageUrl());
+  clickDesignATaco();
+  assertDesignPageElements();
+  buildAndSubmitATaco("Basic Taco", "FLTO", "GRBF", "CHED", "TMTO", "SLSA");
+  clickMakePayment();
+  submitEmptyOrderForm();
+  fillInAndSubmitOrderForm();
+  assertThat(browser.getCurrentUrl()).isEqualTo(homePageUrl());
+}
 
-  @Test
-  public void testDesignATacoPage_InvalidOrderInfo() throws Exception {
-    browser.get(homePageUrl());
-    clickDesignATaco();
-    assertDesignPageElements();
-    buildAndSubmitATaco("Basic Taco", "FLTO", "GRBF", "CHED", "TMTO", "SLSA");
-    submitInvalidOrderForm();
-    fillInAndSubmitOrderForm();
-    assertThat(browser.getCurrentUrl()).isEqualTo(homePageUrl());
-  }
+@Test
+public void testDesignATacoPage_InvalidOrderInfo() throws Exception {
+  browser.get(homePageUrl());
+  clickDesignATaco();
+  assertDesignPageElements();
+  buildAndSubmitATaco("Basic Taco", "FLTO", "GRBF", "CHED", "TMTO", "SLSA");
+  clickMakePayment();
+  submitInvalidOrderForm();
+  fillInAndSubmitOrderForm();
+  assertThat(browser.getCurrentUrl()).isEqualTo(homePageUrl());
+}
 
   //
   // Browser test action methods
@@ -215,9 +218,13 @@ public class DesignAndOrderTacosBrowserTest {
   }
 
   private void clickBuildAnotherTaco() {
-    assertThat(browser.getCurrentUrl()).startsWith(orderDetailsPageUrl());
-    browser.findElement(By.cssSelector("a[id='another']")).click();
-  }
+  assertThat(browser.getCurrentUrl()).isEqualTo(cartPageUrl());
+  browser.findElement(By.cssSelector("a[id='another']")).click();
+}
+  private void clickMakePayment() {
+  assertThat(browser.getCurrentUrl()).isEqualTo(cartPageUrl());
+  browser.findElement(By.cssSelector("a[id='payment']")).click();
+}
 
 
   //
@@ -238,5 +245,7 @@ public class DesignAndOrderTacosBrowserTest {
   private String currentOrderDetailsPageUrl() {
     return homePageUrl() + "orders/current";
   }
-
+  private String cartPageUrl() {
+  return homePageUrl() + "cart";
+}
 }
