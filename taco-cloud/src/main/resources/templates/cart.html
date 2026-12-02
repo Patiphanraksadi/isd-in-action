@@ -1,18 +1,22 @@
 <!DOCTYPE html>
 <html xmlns="http://www.w3.org/1999/xhtml"
       xmlns:th="http://www.thymeleaf.org">
-  <head>
-    <title>Taco Cloud - Cart</title>
-    <link rel="stylesheet" th:href="@{/styles.css}" />
-  </head>
+<head>
+  <meta charset="UTF-8">
+  <title>Taco Cloud - Your Cart</title>
+  <link rel="stylesheet" th:href="@{/styles.css}" />
+</head>
+<body>
+  <h1>Your Taco Cart</h1>
+  <img th:src="@{/images/TacoCloud.png}" alt="Taco Cloud" />
 
-  <body>
-    <h1>Your Taco Cart</h1>
-    <img th:src="@{/images/TacoCloud.png}"/>
+  <div th:if="${#lists.isEmpty(tacoOrder.tacos)}">
+    <p>Your cart is currently empty.</p>
+    <a th:href="@{/design}">Design your first taco!</a>
+  </div>
 
-    <p th:if="${#lists.isEmpty(tacoOrder.tacos)}">Your cart is empty.</p>
-
-    <table th:unless="${#lists.isEmpty(tacoOrder.tacos)}">
+  <div th:unless="${#lists.isEmpty(tacoOrder.tacos)}">
+    <table>
       <thead>
         <tr>
           <th>#</th>
@@ -25,14 +29,16 @@
       <tbody>
         <tr th:each="taco, stat : ${tacoOrder.tacos}">
           <td th:text="${stat.count}">1</td>
-          <td th:text="${taco.name}">taco name</td>
+          <td th:text="${taco.name}">My Taco</td>
           <td>
-            <span th:each="ingredient, s : ${taco.ingredients}"
-                  th:text="${ingredient.name} + (${s.last} ? '' : ', ')">ingredient</span>
+            <span th:each="ing, iterStat : ${taco.ingredients}"
+                  th:text="${ing.name} + (${!iterStat.last} ? ', ' : '')">
+              Ingredient
+            </span>
           </td>
-          <td th:text="'$' + ${taco.price}">$0.00</td>
+          <td th:text="${#numbers.formatCurrency(taco.price)}">$0.00</td>
           <td>
-            <form th:action="@{/cart/remove}" method="post">
+            <form method="POST" th:action="@{/cart/remove}">
               <input type="hidden" name="index" th:value="${stat.index}" />
               <button type="submit">Remove</button>
             </form>
@@ -41,15 +47,16 @@
       </tbody>
       <tfoot>
         <tr>
-          <th colspan="3">Total</th>
-          <th th:text="'$' + ${tacoOrder.totalPrice}">$0.00</th>
-          <th></th>
+          <td colspan="3"><strong>Total</strong></td>
+          <td colspan="2"><strong th:text="${#numbers.formatCurrency(tacoOrder.totalPrice)}">$0.00</strong></td>
         </tr>
       </tfoot>
     </table>
 
-    <br/>
-    <a id="another" th:href="@{/design}">+ Design Another Taco</a> |
-    <a id="payment" th:href="@{/orders/current}">Proceed to Checkout &rarr;</a>
-  </body>
+    <div style="margin-top: 20px;">
+      <a id="another" th:href="@{/design}">+ Design Another Taco</a> |
+      <a id="checkout" th:href="@{/orders/current}">Proceed to Checkout →</a>
+    </div>
+  </div>
+</body>
 </html>

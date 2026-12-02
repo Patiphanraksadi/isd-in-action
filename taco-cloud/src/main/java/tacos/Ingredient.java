@@ -21,7 +21,6 @@ public class Ingredient {
   private Type type;
   private BigDecimal price;
 
-
   public enum Type {
     WRAP, PROTEIN, VEGGIES, CHEESE, SAUCE, DRINK
   }
